@@ -9,9 +9,12 @@ const url = new URL(`${BASE_URL}${endpoint}`);
     url.searchParams.set(key, params[key]);
   }
 
-  
+   // 🔍 Debugging
+  console.log("TMDB API Key:", API_KEY);
+  console.log("Fetch URL:", url.toString());
 
   const res = await fetch(url);
   if (!res.ok) throw new Error("Failed to fetch movies");
   return res.json();
 }
+  
